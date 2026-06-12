@@ -1,0 +1,1799 @@
+/* Color al seleccionar texto */
+::selection {
+  background-color: #FF7B00;
+  color: white;
+}
+
+/* Barra de desplazamiento (Scrollbar) personalizada */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F1F1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FF7B00;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #CC6200;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ELIMINADO EL overscroll-behavior-y: none DEL BODY PARA ARREGLAR EL SCROLL EN MÓVIL */
+body {
+  /* ... vacío para que el scroll nativo funcione libremente ... */
+}
+
+.hero-container {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Fondo blanco puro con un degradado naranja imperceptible abajo para darle profundidad */
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF7F0 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 800px;
+  padding: 20px;
+}
+
+/* Ajustamos el badge para que se vea premium sobre fondo blanco */
+.legal-badge {
+  display: inline-block;
+  background-color: rgba(255, 123, 0, 0.1);
+  border: 1px solid #FF7B00;
+  color: #FF7B00;
+  /* Naranja Solarium */
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  line-height: 1.1;
+  color: #1A1A1A;
+  /* Gris muy oscuro para contraste elegante con el blanco */
+}
+
+.text-highlight {
+  color: #FF7B00;
+  /* Naranja Solarium brillando */
+  /* Quitamos la sombra negra porque en fondo blanco no se ve bien */
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+  color: #555555;
+  /* Gris medio para lectura fácil */
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: #FF7B00;
+  /* Naranja Solarium */
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #25D366;
+  /* Verde WhatsApp */
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+}
+
+.btn-secondary {
+  background-color: white;
+  color: #FF7B00;
+  border: 2px solid #FF7B00;
+}
+
+.btn-secondary:hover {
+  background-color: #FF7B00;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(255, 123, 0, 0.3);
+}
+
+/* =========================================
+   LOGO INDEPENDIENTE (SUPERIOR IZQUIERDA)
+   ========================================= */
+.independent-top-logo {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 1001;
+  /* Flotando y por encima de todo */
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logo-hidden {
+  top: -150px !important;
+}
+
+.independent-top-logo-img {
+  height: 100px;
+  /* Grande y legible */
+  width: auto;
+  object-fit: contain;
+  /* El usuario pidió NO poner fondo vidrio, así que dejamos el img sin fondo como viene el PNG */
+}
+
+/* En móviles lo achicamos y lo mantenemos fijo */
+@media (max-width: 768px) {
+  .independent-top-logo {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    margin-bottom: 0px;
+  }
+
+  .independent-top-logo-img {
+    height: 45px;
+  }
+}
+
+/* =========================================
+   ESTILOS DEL NAVBAR
+   ========================================= */
+.navbar {
+  position: fixed;
+  top: 15px;
+  /* Separación del techo para efecto flotante */
+  left: 50%;
+  transform: translateX(-50%);
+  width: fit-content;
+  max-width: max-content;
+  height: auto;
+  background: rgba(255, 255, 255, 0.15);
+  /* Efecto cristal / ghost */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
+  /* Borde redondeado tipo pastilla */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  padding: 8px 25px;
+  z-index: 1000;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), top 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar-hidden {
+  top: -150px !important;
+  opacity: 0;
+}
+
+.nav-logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #1A1A1A;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo span {
+  color: #FF7B00;
+  /* Naranja corporativo */
+}
+
+/* Si luego pones la imagen del logo, esta clase ajustará su tamaño */
+.nav-logo-img {
+  height: 55px;
+  width: auto;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: transparent;
+  /* El fondo de cristal pasa a .navbar */
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #FF7B00;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid #FF7B00;
+  padding: 8px 18px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  background-color: transparent;
+}
+
+.nav-link:hover {
+  background-color: #FF7B00;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 123, 0, 0.2);
+}
+
+.nav-contact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  background-color: #FF7B00;
+  font-weight: bold;
+  text-decoration: none;
+  border: 2px solid #FF7B00;
+  padding: 8px 22px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 123, 0, 0.3);
+}
+
+.nav-contact:hover {
+  background-color: #CC6200;
+  border-color: #CC6200;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 123, 0, 0.4);
+}
+
+/* =========================================
+   MÓDULO DE RECLUTAMIENTO (BENEFICIOS)
+   ========================================= */
+.benefits-section {
+  padding: 100px 5%;
+  background-color: #FAFAFA;
+  /* Un gris casi blanco muy sutil para separar del Hero */
+  text-align: center;
+}
+
+.benefits-title {
+  font-size: 2.5rem;
+  color: #1A1A1A;
+  margin-bottom: 15px;
+}
+
+.benefits-subtitle {
+  color: #555555;
+  margin-bottom: 50px;
+  font-size: 1.2rem;
+}
+
+/* El Banner de Oferta */
+.promo-banner {
+  background: linear-gradient(135deg, #FF7B00, #FF9E40);
+  color: white;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  box-shadow: 0 10px 25px rgba(255, 123, 0, 0.3);
+  text-align: left;
+}
+
+.promo-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.promo-text {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Las Tarjetas de Beneficios */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.benefit-card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  border-bottom: 4px solid transparent;
+  text-align: left;
+}
+
+.benefit-card:hover {
+  transform: translateY(-10px);
+  border-bottom: 4px solid #FF7B00;
+  /* Línea naranja al pasar el mouse */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.benefit-icon {
+  color: #FF7B00;
+  margin-bottom: 20px;
+  background-color: rgba(255, 123, 0, 0.1);
+  padding: 15px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.benefit-card h3 {
+  font-size: 1.4rem;
+  color: #1A1A1A;
+  margin-bottom: 15px;
+}
+
+.benefit-card p {
+  color: #555555;
+  line-height: 1.6;
+}
+
+/* =========================================
+   PARTÍCULAS GLOBALES PARA TODA LA PÁGINA
+   ========================================= */
+
+/* Contenedor de partículas global */
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* Partículas flotantes globales */
+.global-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 123, 0, 0.8);
+  border-radius: 50%;
+  animation: float-global-particle 15s infinite linear;
+  box-shadow: 0 0 12px rgba(255, 123, 0, 0.4);
+}
+
+/* Posiciones aleatorias para partículas globales - MÁS ALEATORIAS */
+.global-particle:nth-child(1) {
+  top: 85%;
+  left: 8%;
+  animation-delay: 0s;
+}
+
+.global-particle:nth-child(2) {
+  top: 100%;
+  left: 23%;
+  animation-delay: 0.8s;
+}
+
+.global-particle:nth-child(3) {
+  top: 92%;
+  left: 67%;
+  animation-delay: 1.6s;
+}
+
+.global-particle:nth-child(4) {
+  top: 100%;
+  left: 45%;
+  animation-delay: 2.4s;
+}
+
+.global-particle:nth-child(5) {
+  top: 78%;
+  left: 89%;
+  animation-delay: 3.2s;
+}
+
+.global-particle:nth-child(6) {
+  top: 100%;
+  left: 12%;
+  animation-delay: 4.0s;
+}
+
+.global-particle:nth-child(7) {
+  top: 88%;
+  left: 34%;
+  animation-delay: 4.8s;
+}
+
+.global-particle:nth-child(8) {
+  top: 95%;
+  left: 76%;
+  animation-delay: 5.6s;
+}
+
+.global-particle:nth-child(9) {
+  top: 100%;
+  left: 56%;
+  animation-delay: 6.4s;
+}
+
+.global-particle:nth-child(10) {
+  top: 82%;
+  left: 91%;
+  animation-delay: 7.2s;
+}
+
+@keyframes float-global-particle {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(0.8);
+    opacity: 0;
+  }
+
+  3% {
+    opacity: 0.6;
+    transform: translateY(-15px) translateX(8px) scale(0.9);
+  }
+
+  10% {
+    opacity: 1;
+    transform: translateY(-50px) translateX(12px) scale(1.1);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-200px) translateX(-18px) scale(1.2);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-400px) translateX(25px) scale(1.1);
+  }
+
+  70% {
+    opacity: 0.8;
+    transform: translateY(-600px) translateX(-20px) scale(1.0);
+  }
+
+  90% {
+    opacity: 0.4;
+    transform: translateY(-750px) translateX(15px) scale(0.9);
+  }
+
+  100% {
+    transform: translateY(-850px) translateX(0px) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   MÓDULO DE MONITOREO GPS (COLUMNAS BLINDADAS)
+   ========================================= */
+.tracking-section {
+  position: relative;
+  padding: 100px 5%;
+  background-color: white;
+  overflow: hidden;
+}
+
+/* La onda de fondo obligada a quedarse a la derecha */
+.tracking-wave-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Cambiado de right: 0 a left: 0 */
+  width: 100%;
+  /* Cambiado de 50% a 100% para cubrir todo el ancho */
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23FF7B00' fill-opacity='1' d='M0,160L48,176C96,192,192,224,288,208C384,192,480,128,576,138.7C672,149,768,235,864,234.7C960,235,1056,149,1152,117.3C1248,85,1344,107,1392,117.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: cover;
+  opacity: 1;
+  /* Cambiado de 0.8 a 1 para color más fuerte */
+  z-index: 1;
+}
+
+/* LA SOLUCIÓN: Usar Grid en lugar de Flex para obligar las 2 columnas */
+.tracking-container {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* Mitad izquierda y mitad derecha estricta */
+  align-items: center;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tracking-content {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.tracking-tag {
+  display: inline-block;
+  color: #FF7B00;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.tracking-title {
+  font-size: 2.5rem;
+  color: #1A1A1A;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.tracking-subtitle {
+  color: #555555;
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+}
+
+.tracking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.tracking-item {
+  display: flex;
+  gap: 15px;
+}
+
+.tracking-icon-box {
+  background-color: rgba(255, 123, 0, 0.1);
+  color: #FF7B00;
+  padding: 12px;
+  border-radius: 10px;
+  height: max-content;
+}
+
+.tracking-item-text h4 {
+  font-size: 1.2rem;
+  color: #1A1A1A;
+  margin-bottom: 5px;
+}
+
+.tracking-item-text p {
+  color: #555555;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* El mapa de la derecha - BLINDADO para no desbordar */
+.tracking-visual {
+  width: 100%;
+  max-width: 100%;
+  background: rgba(240, 244, 248, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  height: 500px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-sizing: border-box;
+}
+
+.tracking-visual::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(150, 150, 150, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 150, 150, 0.2) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.gps-pin {
+  position: relative;
+  z-index: 10;
+  color: #FF7B00;
+  background: white;
+  border-radius: 50%;
+  padding: 15px;
+  box-shadow: 0 10px 25px rgba(255, 123, 0, 0.4);
+  animation: float 3s ease-in-out infinite;
+}
+
+.gps-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 123, 0, 0.4);
+  border-radius: 50%;
+  z-index: 1;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(3);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Media query para asegurar que en celulares se ponga uno debajo de otro */
+@media (max-width: 800px) {
+  .tracking-container {
+    grid-template-columns: 1fr;
+  }
+
+  .tracking-wave-bg {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   MÓDULO DE LOGÍSTICA PARA EVENTOS
+   ========================================= */
+.events-section {
+  padding: 100px 5%;
+  background: linear-gradient(to bottom, #FAFAFA, #FFFFFF);
+  text-align: center;
+}
+
+.events-header {
+  max-width: 800px;
+  margin: 0 auto 60px auto;
+}
+
+.events-title {
+  font-size: 2.5rem;
+  color: #1A1A1A;
+  margin-bottom: 15px;
+}
+
+.events-subtitle {
+  color: #555555;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.event-card {
+  background-color: white;
+  border: 1px solid #EEEEEE;
+  padding: 40px 30px;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.event-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+  border-color: rgba(255, 123, 0, 0.3);
+}
+
+/* Tarjeta destacada (Especial Fin de Año) */
+.event-card.highlight {
+  border: 2px solid #FF7B00;
+  box-shadow: 0 10px 25px rgba(255, 123, 0, 0.1);
+}
+
+/* La cinta en la esquina para la oferta de Fin de Año */
+.event-badge {
+  position: absolute;
+  top: 20px;
+  right: -35px;
+  background-color: #FF7B00;
+  color: white;
+  padding: 5px 40px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  transform: rotate(45deg);
+  letter-spacing: 1px;
+}
+
+.event-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  background-color: rgba(255, 123, 0, 0.1);
+  color: #FF7B00;
+  border-radius: 50%;
+  margin-bottom: 25px;
+  transition: transform 0.3s ease;
+}
+
+.event-card:hover .event-icon-wrapper {
+  transform: scale(1.1);
+  background-color: #FF7B00;
+  color: white;
+}
+
+.event-card h3 {
+  font-size: 1.4rem;
+  color: #1A1A1A;
+  margin-bottom: 15px;
+}
+
+.event-card p {
+  color: #555555;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   MÓDULO DE VITRINA DE FLOTA
+   ========================================= */
+.fleet-section {
+  position: relative;
+  padding: 100px 5%;
+  background-color: #FFFFFF;
+  text-align: center;
+  overflow: hidden;
+  z-index: 0;
+  /* Asegura que la sección tenga un contexto de apilamiento */
+}
+
+/* Onda con curvas para la vitrina de carros */
+.fleet-wave-bg {
+  position: absolute;
+  bottom: 0;
+  /* La onda se ancla a la parte inferior */
+  left: 0;
+  width: 100%;
+  height: 60%;
+  /* Ajusta la altura de la onda para que no cubra todo */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23FF7B00' fill-opacity='0.8' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3Cpath fill='%23FF9E40' fill-opacity='0.6' d='M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,218.7C672,235,768,245,864,234.7C960,224,1056,192,1152,181.3C1248,171,1344,181,1392,186.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: cover;
+  z-index: 1;
+  /* La onda queda en el fondo */
+}
+
+/* Partículas animadas sutiles en la flota */
+.fleet-wave-bg::before,
+.fleet-wave-bg::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 123, 0, 1);
+  border-radius: 50%;
+  animation: float-particle 6s infinite ease-in-out;
+  box-shadow: 0 0 20px rgba(255, 123, 0, 0.8);
+}
+
+.fleet-wave-bg::before {
+  top: 20%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.fleet-wave-bg::after {
+  top: 40%;
+  right: 20%;
+  animation-delay: 2s;
+}
+
+/* Partículas adicionales en la flota */
+.fleet-wave-bg .particle-1,
+.fleet-wave-bg .particle-2,
+.fleet-wave-bg .particle-3,
+.fleet-wave-bg .particle-4,
+.fleet-wave-bg .particle-5,
+.fleet-wave-bg .particle-6,
+.fleet-wave-bg .particle-7,
+.fleet-wave-bg .particle-8,
+.fleet-wave-bg .particle-9,
+.fleet-wave-bg .particle-10 {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 158, 64, 0.9);
+  border-radius: 50%;
+  animation: float-particle 8s infinite ease-in-out;
+  box-shadow: 0 0 16px rgba(255, 158, 64, 0.6);
+}
+
+.fleet-wave-bg .particle-1 {
+  top: 15%;
+  left: 25%;
+  animation-delay: 1s;
+}
+
+.fleet-wave-bg .particle-2 {
+  top: 35%;
+  left: 60%;
+  animation-delay: 3s;
+}
+
+.fleet-wave-bg .particle-3 {
+  top: 25%;
+  right: 35%;
+  animation-delay: 4s;
+}
+
+.fleet-wave-bg .particle-4 {
+  top: 45%;
+  left: 40%;
+  animation-delay: 5.5s;
+}
+
+.fleet-wave-bg .particle-5 {
+  top: 30%;
+  right: 15%;
+  animation-delay: 7s;
+}
+
+.fleet-wave-bg .particle-6 {
+  top: 10%;
+  left: 70%;
+  animation-delay: 2.5s;
+}
+
+.fleet-wave-bg .particle-7 {
+  top: 50%;
+  right: 25%;
+  animation-delay: 6.5s;
+}
+
+.fleet-wave-bg .particle-8 {
+  top: 65%;
+  left: 15%;
+  animation-delay: 8.5s;
+}
+
+.fleet-wave-bg .particle-9 {
+  top: 55%;
+  right: 45%;
+  animation-delay: 9.5s;
+}
+
+.fleet-wave-bg .particle-10 {
+  top: 75%;
+  left: 80%;
+  animation-delay: 11.5s;
+}
+
+@keyframes float-particle {
+  0% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.3;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(-30px) translateX(15px);
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateY(-60px) translateX(-10px);
+    opacity: 0.3;
+  }
+}
+
+.fleet-header {
+  position: relative;
+  z-index: 10;
+  /* El contenido queda por encima de la onda */
+  max-width: 800px;
+  margin: 0 auto 50px auto;
+}
+
+.fleet-grid {
+  position: relative;
+  z-index: 10;
+  /* Las tarjetas quedan por encima de la onda */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto 50px auto;
+}
+
+.fleet-cta-container {
+  position: relative;
+  z-index: 10;
+  /* El botón queda por encima de la onda */
+  margin-top: 50px;
+  display: flex;
+  justify-content: center;
+}
+
+.fleet-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+  position: relative;
+  border: 1px solid rgba(255, 123, 0, 0.1);
+  /* Borde sutil naranja */
+}
+
+.fleet-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(255, 123, 0, 0.15);
+  /* Sombra naranja al hover */
+  border-color: rgba(255, 123, 0, 0.3);
+}
+
+.fleet-image-container {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.fleet-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.fleet-card:hover .fleet-image {
+  transform: scale(1.1);
+  /* Efecto de acercamiento elegante al pasar el mouse */
+}
+
+.fleet-info {
+  padding: 30px;
+  position: relative;
+}
+
+/* Iconos decorativos para cada tarjeta */
+.fleet-info::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, #FF7B00, #FF9E40);
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.fleet-info h3 {
+  font-size: 1.4rem;
+  color: #1A1A1A;
+  margin-bottom: 0px;
+  position: relative;
+  z-index: 1;
+}
+
+.category-icon-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+  color: #FF7B00;
+}
+
+.fleet-info p {
+  color: #555555;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.legal-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 25px;
+  padding: 15px;
+  background-color: #F9F9F9;
+  border-radius: 8px;
+  border-left: 3px solid #FF7B00;
+}
+
+.legal-specs span {
+  font-size: 0.85rem;
+  color: #666666;
+}
+
+.whatsapp-card-btn {
+  width: 100%;
+  justify-content: center;
+  background-color: #FF7B00 !important;
+  /* Naranja por defecto */
+  color: white !important;
+  border: none;
+  transition: all 0.3s ease !important;
+}
+
+.whatsapp-card-btn:hover {
+  background-color: #25D366 !important;
+  /* Verde WhatsApp en hover */
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+}
+
+.fleet-cta-container {
+  margin-top: 50px;
+  display: flex;
+  justify-content: center;
+}
+
+/* =========================================
+   MÓDULO DE CONFIANZA CORPORATIVA (SELLO)
+   ========================================= */
+.trust-section {
+  padding: 100px 5%;
+  background-color: #111111;
+  /* Fondo oscuro corporativo */
+  color: white;
+  text-align: center;
+}
+
+.trust-header {
+  max-width: 800px;
+  margin: 0 auto 60px auto;
+}
+
+.trust-title {
+  font-size: 2.5rem;
+  color: white;
+  margin-bottom: 15px;
+}
+
+.trust-title span {
+  color: #FF7B00;
+}
+
+.trust-subtitle {
+  color: #CCCCCC;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.trust-card {
+  background: rgba(255, 255, 255, 0.03);
+  /* Un gris transparente muy elegante */
+  border: 1px solid rgba(255, 123, 0, 0.2);
+  padding: 50px 30px;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.trust-card:hover {
+  transform: translateY(-8px);
+  border-color: #FF7B00;
+  box-shadow: 0 10px 30px rgba(255, 123, 0, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.trust-icon-wrapper {
+  color: #FF7B00;
+  margin-bottom: 25px;
+  background-color: rgba(255, 123, 0, 0.1);
+  display: inline-flex;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.trust-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  color: white;
+}
+
+.trust-card p {
+  color: #AAAAAA;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   FOOTER (PIE DE PÁGINA)
+   ========================================= */
+.footer {
+  background-color: #0A0A0A;
+  /* Un negro casi puro para el cierre */
+  color: #AAAAAA;
+  padding: 60px 5% 20px 5%;
+  font-size: 0.95rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto 40px auto;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 40px;
+}
+
+.footer-brand h2 {
+  color: white;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+.footer-brand span {
+  color: #FF7B00;
+}
+
+.footer-brand p {
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.footer-title {
+  color: white;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links a {
+  color: #AAAAAA;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #FF7B00;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.footer-contact-item svg {
+  color: #FF7B00;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  font-size: 0.85rem;
+  color: #777777;
+}
+
+/* =========================================
+   EMBELLECIMIENTO PREMIUM (ONDAS Y GLOW)
+   ========================================= */
+
+/* 1. Resplandor en Botones */
+.btn-secondary {
+  box-shadow: 0 0 15px rgba(255, 123, 0, 0.2);
+  /* Sombra naranja suave por defecto */
+}
+
+.btn-secondary:hover {
+  background-color: #FF7B00;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(255, 123, 0, 0.6);
+  /* El botón "brilla" al pasar el mouse */
+}
+
+.btn-primary {
+  box-shadow: 0 0 15px rgba(37, 211, 102, 0.3);
+}
+
+/* =========================================
+   NUEVAS ONDAS PREMIUM (MULTI-CAPA)
+   ========================================= */
+.hero-container {
+  /* Aseguramos que el contenedor principal controle los elementos absolutos internos */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Contenedor para las ondas que van DETRÁS del título */
+.hero-background-waves-top {
+  position: absolute;
+  top: -50px;
+  /* Las subimos un poco para que empiecen desde arriba */
+  left: 0;
+  width: 100%;
+  height: auto;
+  z-index: 1;
+  /* Nivel 1: Al fondo */
+  opacity: 0.9;
+  transform: rotate(180deg);
+  /* Las invertimos para que caigan desde el techo */
+}
+
+/* Contenedor para las ondas del final (la transición a la siguiente sección) */
+.hero-background-waves-bottom {
+  position: absolute;
+  bottom: -2px;
+  /* Ajuste fino para evitar líneas blancas */
+  left: 0;
+  width: 100%;
+  height: auto;
+  z-index: 1;
+  /* Nivel 1: Al fondo */
+}
+
+/* Estilos generales para el SVG complejo */
+.layered-waves-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Altura automática para mantener la proporción */
+  max-height: 250px;
+  /* Limitamos la altura máxima para que no sean exageradas */
+}
+
+/* COLORES DE LAS CAPAS (Gama de Naranjas Solarium) */
+.shape-fill-dark {
+  fill: #FF7B00;
+  /* Naranja corporativo puro */
+}
+
+.shape-fill-medium {
+  fill: #FF9E40;
+  /* Naranja medio */
+}
+
+.shape-fill-light {
+  fill: #FFC107;
+  /* Amarillo/Naranja claro para dar luz */
+}
+
+/* Ajuste para el contenido del Hero para asegurar que esté encima */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  /* Nivel 10: Muy por encima de las ondas (Nivel 1) */
+}
+
+/* =========================================
+   MENÚ MÓVIL PREMIUM (EFECTO PESTAÑA/BURBUJA)
+   ========================================= */
+
+.mobile-close-btn,
+.mobile-menu-btn {
+  display: none;
+}
+
+@media (max-width: 900px) {
+
+  /* DENTRO DEL MEDIA QUERY MÓVIL */
+  .navbar {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 auto !important;
+    transform: none !important; /* ESTO ES VITAL PARA NO ROMPER EL MENÚ HIJO */
+    backdrop-filter: none !important; /* VITAL: Evita el Containing Block */
+    -webkit-backdrop-filter: none !important;
+    width: max-content !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 15px 20px !important;
+  }
+
+  /* 2. El botón de tres rayas limpio */
+  .mobile-menu-btn {
+    display: block !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    z-index: 1000;
+  }
+
+  /* 3. El Menú a Pantalla Completa (Libre y Gigante) */
+  .nav-links {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: #ffffff !important;
+    z-index: 99999 !important;
+
+    /* Centrado perfecto de los botones */
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    /* Animación tipo burbuja (Aparece y hace un ligero zoom) */
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: scale(0.95) !important;
+    transition: opacity 0.3s ease, transform 0.3s ease !important;
+  }
+
+  /* Cuando el menú se abre */
+  .nav-links.nav-links-active {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: scale(1) !important;
+  }
+
+  /* 4. La "X" libre, fija e inamovible */
+  .mobile-close-btn {
+    display: flex !important;
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    background: #FF7B00 !important;
+    border-radius: 50% !important;
+    width: 45px !important;
+    height: 45px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: none !important;
+    z-index: 9999999 !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2) !important;
+  }
+
+  .mobile-close-btn svg {
+    stroke: white !important;
+  }
+
+  /* 5. Los botones grandes, legibles y hermosos */
+  .nav-link,
+  .nav-contact {
+    display: block !important;
+    width: 80% !important;
+    max-width: 300px !important;
+    text-align: center !important;
+    font-size: 18px !important;
+    margin: 15px 0 !important;
+    padding: 15px !important;
+    border-radius: 25px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Ajustes de Padding Globlales */
+  .benefits-section,
+  .tracking-section,
+  .events-section,
+  .fleet-section,
+  .trust-section {
+    padding: 60px 5%;
+  }
+
+  .independent-top-logo {
+    display: flex;
+    position: relative;
+    top: 5px;
+    left: 5%;
+    margin-bottom: 20px;
+  }
+
+  .independent-top-logo-img {
+    height: 60px;
+  }
+
+  /* Vitrina y otras grillas */
+  .fleet-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .benefits-grid,
+  .events-grid,
+  .trust-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  /* Textos y Fuentes */
+  .benefits-title,
+  .tracking-title,
+  .events-title,
+  .fleet-title,
+  .trust-title {
+    font-size: 2rem;
+    line-height: 1.3;
+  }
+
+  .benefits-subtitle,
+  .tracking-subtitle,
+  .events-subtitle,
+  .fleet-subtitle,
+  .trust-subtitle {
+    font-size: 1rem;
+    margin-bottom: 30px;
+  }
+
+  /* Banner de oferta móvil */
+  .promo-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  /* Monitoreo GPS */
+  .tracking-container {
+    grid-template-columns: 1fr;
+  }
+
+  .tracking-visual {
+    height: 350px;
+    margin-top: 20px;
+  }
+
+  .tracking-wave-bg {
+    background-size: cover;
+  }
+
+  .trust-header h2 {
+    font-size: 2rem;
+  }
+
+  .wave-divider-top {
+    height: 80px;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 40px 5% 20px 5%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .footer-contact-item {
+    justify-content: center;
+  }
+
+  .footer-title {
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .benefits-title,
+  .tracking-title,
+  .events-title,
+  .fleet-title,
+  .trust-title {
+    font-size: 1.7rem;
+  }
+
+  .nav-logo-img {
+    height: 30px;
+  }
+
+  .btn {
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+}
+
+/* =========================================
+   INDICADOR DE SCROLL ANIMADO
+   ========================================= */
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0.9;
+  transition: opacity 0.3s;
+}
+
+/* Modificamos el texto para que resalte en el fondo Naranja */
+.scroll-text {
+  color: #FFFFFF !important;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.mouse-icon {
+  width: 24px;
+  height: 36px;
+  border: 2px solid #FFFFFF;
+  border-radius: 12px;
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.wheel {
+  width: 4px;
+  height: 8px;
+  background: #FFFFFF;
+  border-radius: 2px;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scrollBounce 1.5s infinite;
+}
+
+@keyframes scrollBounce {
+  0% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, 15px);
+    opacity: 0;
+  }
+}
+
+@media (max-height: 600px) {
+  .scroll-indicator {
+    display: none;
+  }
+}
+
+/* =========================================
+   REDES SOCIALES (NAVBAR Y FOOTER)
+   ========================================= */
+.nav-socials { display: flex; gap: 15px; align-items: center; margin: 0 10px; }
+.nav-socials a { color: #FF7B00; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; }
+.nav-socials a:hover { color: #1A1A1A; transform: translateY(-3px) scale(1.1); }
+.footer-socials { margin-top: 25px; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 20px; }
+.footer-socials-title { color: white; font-size: 1rem; margin-bottom: 15px; font-weight: 600; }
+.footer-social-icons { display: flex; gap: 15px; }
+.social-icon { display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background-color: rgba(255, 123, 0, 0.1); color: #FF7B00; border-radius: 50%; transition: all 0.3s ease; border: 1px solid transparent; }
+.social-icon:hover { background-color: #FF7B00; color: white; transform: translateY(-5px); box-shadow: 0 5px 15px rgba(255, 123, 0, 0.4); border-color: #FF7B00; }
+@media (max-width: 900px) { .nav-socials { margin: 20px 0; gap: 25px; } .nav-socials a { background: rgba(255, 123, 0, 0.1); padding: 12px; border-radius: 50%; } }
+
+/* =========================================
+   NUEVA SECCIÓN: UBICACIÓN
+   ========================================= */
+.location-section {
+  padding: 100px 5%;
+  background-color: #FAFAFA;
+  text-align: center;
+}
+
+.location-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.location-header {
+  margin-bottom: 50px;
+}
+
+.location-badge {
+  display: inline-block;
+  color: #FF7B00;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  background-color: rgba(255, 123, 0, 0.1);
+  padding: 5px 15px;
+  border-radius: 20px;
+}
+
+.location-title {
+  font-size: 2.5rem;
+  color: #1A1A1A;
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  text-align: left;
+}
+
+.location-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.location-card {
+  background-color: #FFFFFF;
+  padding: 25px;
+  border-radius: 15px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.location-card:hover {
+  border-left: 4px solid #FF7B00;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(255, 123, 0, 0.15);
+}
+
+.location-icon-wrapper {
+  background-color: rgba(255, 123, 0, 0.1);
+  color: #FF7B00;
+  padding: 12px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.location-card:hover .location-icon-wrapper {
+  background-color: #FF7B00;
+  color: white;
+}
+
+.location-card-text h3 {
+  font-size: 1.2rem;
+  color: #1A1A1A;
+  margin-bottom: 8px;
+}
+
+.location-card-text p {
+  color: #555555;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.location-map {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border: 4px solid #FFFFFF;
+}
+
+.location-map iframe {
+  width: 100%;
+  height: 450px;
+  display: block;
+}
+
+/* Responsividad Estricta */
+@media (max-width: 900px) {
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .location-map iframe {
+    height: 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  .location-section {
+    padding: 80px 5%;
+  }
+
+  .location-title {
+    font-size: 2rem;
+  }
+  
+  .location-card {
+    padding: 20px;
+  }
+}
